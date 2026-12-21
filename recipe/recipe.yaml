@@ -1,29 +1,27 @@
 schema_version: 1
 
 context:
-  version: "3.46.0.12"
+  version: "3.48.0.1"
 
 package:
   name: h2o-py
   version: ${{ version }}
 
 source:
-  url: https://files.pythonhosted.org/packages/source/h/h2o/h2o-${{ version }}.tar.gz
-  sha256: 64279024cadea9c19ed49580c7733aa21bb9aff302805a1ae2f6cdf2e3cea0d3
+  # upstream publishes only a wheel for this release (no sdist on PyPI)
+  url: https://files.pythonhosted.org/packages/py3/h/h2o/h2o-${{ version }}-py3-none-any.whl
+  sha256: 672379b4a7ef5060e0772b4b73ad8a297ccce471a69327804260e9e9e5578301
 
 build:
   number: 0
   noarch: python
-  script: ${{ PYTHON }} -m pip install . -vv
+  script: ${{ PYTHON }} -m pip install h2o-${{ version }}-py3-none-any.whl -vv
 
 requirements:
   host:
     - pip
     - python ${{ python_min }}.*
-    - setuptools
   run:
-    - colorama >=0.3.8
-    - future
     - python >=${{ python_min }}
     - requests
     - tabulate
